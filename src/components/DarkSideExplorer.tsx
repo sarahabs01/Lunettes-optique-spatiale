@@ -35,7 +35,7 @@ export function DarkSideExplorer() {
   return (
     <section
       id="cote-sombre"
-      className="py-14 md:py-20 border-t border-[#D6CEBE] bg-[#FBF9F5]"
+      className="py-14 md:py-20 border-t border-[#D6CEBE] bg-[#F7F4EE]"
     >
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="pb-6 border-b border-[#D6CEBE] mb-8">
@@ -62,8 +62,8 @@ export function DarkSideExplorer() {
                   onClick={() => setSelectedId(issue.id)}
                   className={`w-full text-left p-5 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] ${
                     selected
-                      ? 'bg-[#F7F4EE] border-[#1E3A8A]'
-                      : 'bg-[#FBF9F5] border-[#D6CEBE] hover:bg-[#F7F4EE]'
+                      ? 'bg-[#FBF9F5] border-[#1E3A8A]'
+                      : 'bg-[#FBF9F5]/80 border-[#D6CEBE] hover:bg-[#FBF9F5]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -83,7 +83,7 @@ export function DarkSideExplorer() {
             })}
           </div>
 
-          <div className="lg:col-span-7 bg-[#F7F4EE] border border-[#D6CEBE] p-6 md:p-8">
+          <div className="lg:col-span-7 bg-[#FBF9F5] border border-[#D6CEBE] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D6CEBE]">
               <span className="text-xs uppercase tracking-widest font-medium text-[#57534E]">
                 {activeIssue.kicker}

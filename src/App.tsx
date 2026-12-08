@@ -4,6 +4,7 @@ import { HERO_METRICS, IMAGES, VERIFIED_SOURCES } from './data/presentationData'
 import { ResilientImage } from './components/ResilientImage';
 import { RealitySimulator } from './components/RealitySimulator';
 import { EcosystemShowcase } from './components/EcosystemShowcase';
+import { AiMlDossier } from './components/AiMlDossier';
 import { SynergyPipeline } from './components/SynergyPipeline';
 import { DarkSideExplorer } from './components/DarkSideExplorer';
 import { Horizon2036 } from './components/Horizon2036';
@@ -18,7 +19,6 @@ function computeSharedAppUrl(): { sharedUrl: string; currentBrowserUrl: string }
     return { sharedUrl: FALLBACK_SHARED_URL, currentBrowserUrl: FALLBACK_SHARED_URL };
   }
   const cleanCurrent = window.location.origin + window.location.pathname;
-  // In AI Studio preview, ais-dev-* requires developer login; ais-pre-* is the public shared link
   if (window.location.hostname.startsWith('ais-dev-')) {
     const publicHost = window.location.hostname.replace(/^ais-dev-/, 'ais-pre-');
     return {
@@ -64,7 +64,7 @@ export default function App() {
               href="#ra-rv-rm"
               className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0"
             >
-              RA · RV · RM
+              TNI 1 · RA/RV/RM
             </a>
             <a
               href="#ecosysteme"
@@ -73,22 +73,22 @@ export default function App() {
               Banc d’essai
             </a>
             <a
+              href="#ia-ml"
+              className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0"
+            >
+              TNI 2 · IA & ML
+            </a>
+            <a
               href="#synergie-ia"
               className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0"
             >
-              Synergie IA
+              RA + IA
             </a>
             <a
               href="#cote-sombre"
               className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0"
             >
-              Contre-enquête
-            </a>
-            <a
-              href="#sources-verifiees"
-              className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0"
-            >
-              Sources
+              Éthique & 2036
             </a>
           </nav>
 
@@ -112,7 +112,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E] pb-3 border-b border-[#D6CEBE]">
                 <span className="capitalize">{formattedDate}</span>
                 <span>
-                  Édition Spéciale · Sciences & Société · N° 42 · Faits vérifiés
+                  Édition Double TNI · RA/RV/RM + IA & Machine Learning · N° 42
                 </span>
               </div>
 
@@ -121,7 +121,7 @@ export default function App() {
                   LE COURRIER NUMÉRIQUE
                 </p>
                 <p className="text-xs uppercase tracking-[0.22em] text-[#57534E] mt-2">
-                  Technologies émergentes · Enquêtes · Décryptages visuels
+                  Technologies numériques innovantes · Enquêtes · Décryptages visuels
                 </p>
               </div>
             </div>
@@ -130,16 +130,17 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               <article className="lg:col-span-8">
                 <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-3">
-                  À la une · Convergence RA & Intelligence Artificielle
+                  À la une · Dossier 2 TNI (RA/RV/RM & IA/ML)
                 </p>
 
                 <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#1C1917] text-balance leading-[1.08]">
-                  RA / RV / RM : les lunettes connectées vont-elles remplacer le smartphone ?
+                  RA / RV / RM et IA : les lunettes connectées vont-elles remplacer le
+                  smartphone ?
                 </h1>
 
                 <p className="font-serif italic text-lg md:text-xl text-[#44403C] leading-relaxed mt-4">
-                  Et si demain l’écran quittait le creux de la main pour se placer directement
-                  devant nos yeux ? Enquête sur une bascule optique déjà en marche.
+                  Ces technologies ne sont pas isolées : lorsque l’optique spatiale rencontre
+                  le Machine Learning, l’écran quitte la poche pour se placer devant nos yeux.
                 </p>
 
                 <figure className="mt-6">
@@ -166,17 +167,17 @@ export default function App() {
                   </p>
                   <div className="space-y-4">
                     <p>
-                      Ce scénario n’appartient plus à la science-fiction : il repose sur la
-                      rencontre entre deux technologies qui ne sont plus isolées — la
-                      réalité augmentée qui affiche, et l’intelligence artificielle qui
-                      comprend ce que vous regardez.
+                      Pour comprendre cette bascule, ce numéro spécial décortique deux TNI
+                      complémentaires : la <strong>RA / RV / RM</strong> (TNI 1) qui affiche
+                      l’information dans l’espace, et l’<strong>IA & le Machine Learning</strong>{' '}
+                      (TNI 2) qui comprennent ce que vous regardez et entendez.
                     </p>
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <a
                         href="#ra-rv-rm"
                         className="inline-flex items-center px-4 py-2 bg-[#1C1917] text-[#FBF9F5] text-xs font-semibold hover:bg-[#292524] transition-colors whitespace-nowrap shrink-0"
                       >
-                        Ouvrir l’infographie RA / RV / RM
+                        Explorer les 2 TNI
                       </a>
                       <button
                         type="button"
@@ -218,40 +219,37 @@ export default function App() {
 
                 <aside className="border-t border-[#D6CEBE] pt-4">
                   <p className="text-xs uppercase tracking-widest font-semibold text-[#57534E] mb-3">
-                    Sommaire du dossier
+                    Sommaire de l’édition
                   </p>
                   <ol className="space-y-2 text-xs text-[#292524]">
                     <li>
                       <a href="#ra-rv-rm" className="hover:text-[#1E3A8A] hover:underline">
-                        01. RA, RV, RM : la différence en 30 secondes
+                        01. TNI 1 : RA, RV, RM en 30 secondes
                       </a>
                     </li>
                     <li>
                       <a href="#ecosysteme" className="hover:text-[#1E3A8A] hover:underline">
-                        02. Ce qui existe déjà & à quoi sert chaque casque
+                        02. TNI 1 : À quoi sert chaque casque ?
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#ia-ml" className="hover:text-[#1E3A8A] hover:underline">
+                        03. TNI 2 : IA & Machine Learning en clair
                       </a>
                     </li>
                     <li>
                       <a href="#synergie-ia" className="hover:text-[#1E3A8A] hover:underline">
-                        03. La synergie décisive avec l’IA
+                        04. Quand la RA rencontre l’IA
                       </a>
                     </li>
                     <li>
                       <a href="#cote-sombre" className="hover:text-[#1E3A8A] hover:underline">
-                        04. Le côté sombre : vie privée & coût
+                        05. Le côté sombre : vie privée & coût
                       </a>
                     </li>
                     <li>
                       <a href="#horizon-2036" className="hover:text-[#1E3A8A] hover:underline">
-                        05. Dans 10 ans : fin du smartphone ?
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="#sources-verifiees"
-                        className="hover:text-[#1E3A8A] hover:underline"
-                      >
-                        06. Sources & vérification des faits
+                        06. Dans 10 ans : fin du smartphone ?
                       </a>
                     </li>
                   </ol>
@@ -261,25 +259,28 @@ export default function App() {
           </div>
         </section>
 
-        {/* Rubrique I : RA / RV / RM en 30 secondes */}
+        {/* TNI 1 : RA / RV / RM en 30 secondes */}
         <RealitySimulator />
 
-        {/* Rubrique II : Ce qui existe déjà & à quoi sert chaque casque */}
+        {/* TNI 1 : Ce qui existe déjà & à quoi sert chaque casque */}
         <EcosystemShowcase />
 
-        {/* Rubrique III : Synergie avec l'IA */}
+        {/* TNI 2 : IA & Machine Learning */}
+        <AiMlDossier />
+
+        {/* Convergence : Quand la RA rencontre l'IA */}
         <SynergyPipeline />
 
-        {/* Rubrique IV : Le côté sombre */}
+        {/* Contre-enquête : Le côté sombre */}
         <DarkSideExplorer />
 
-        {/* Rubrique V : Ouverture 2036 */}
+        {/* Tribune : Ouverture 2036 */}
         <Horizon2036 />
 
-        {/* Rubrique Sources & Vérification des faits */}
+        {/* Sources & Vérification des faits */}
         <section
           id="sources-verifiees"
-          className="py-12 md:py-16 border-t border-[#D6CEBE] bg-[#FBF9F5]"
+          className="py-12 md:py-16 border-t border-[#D6CEBE] bg-[#F7F4EE]"
         >
           <div className="max-w-[1200px] mx-auto px-6">
             <div className="flex items-center gap-2 text-[#14532D] mb-2">
@@ -296,7 +297,7 @@ export default function App() {
               {VERIFIED_SOURCES.map((item) => (
                 <div
                   key={item.claim}
-                  className="bg-[#F7F4EE] border border-[#D6CEBE] p-5 flex flex-col justify-between gap-3"
+                  className="bg-[#FBF9F5] border border-[#D6CEBE] p-5 flex flex-col justify-between gap-3"
                 >
                   <div>
                     <p className="font-serif font-semibold text-base text-[#1C1917]">
@@ -315,7 +316,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section dédiée QR Code pour retrouver et partager le site du journal */}
+        {/* Section dédiée QR Code */}
         <QrEditionSection
           sharedUrl={sharedUrl}
           currentBrowserUrl={currentBrowserUrl}
@@ -324,11 +325,10 @@ export default function App() {
         />
       </main>
 
-      {/* Quiet Broadsheet Footer */}
       <footer className="border-t-2 border-[#1C1917] bg-[#FBF9F5] py-8">
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
           <p className="font-serif text-[#1C1917]">
-            Le Courrier Numérique · Dossier RA, RV, RM & Intelligence Artificielle
+            Le Courrier Numérique · Édition 2 TNI : RA/RV/RM & IA/Machine Learning
           </p>
           <div className="flex items-center gap-6">
             <a href="#une" className="hover:text-[#1C1917] transition-colors">

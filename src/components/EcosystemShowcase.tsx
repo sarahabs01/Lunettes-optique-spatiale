@@ -37,7 +37,7 @@ export function EcosystemShowcase() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#D6CEBE] mb-8">
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-widest text-[#57534E] font-medium mb-2">
-              Rubrique II · Ce qui existe déjà & à quoi ça sert
+              TNI 1 · Ce qui existe déjà & à quoi ça sert
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-[#1C1917] text-balance">
               Banc d’essai : lunettes grand public, spatial, chirurgie et aviation

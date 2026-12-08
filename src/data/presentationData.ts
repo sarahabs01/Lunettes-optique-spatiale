@@ -31,10 +31,28 @@ export interface EcosystemDevice {
   sourceNote: string;
 }
 
+export interface AiMlExample {
+  id: string;
+  title: string;
+  brands: string;
+  userExperience: string;
+  mlMechanism: string;
+  trainingData: string;
+  interactiveSample: {
+    inputLabel: string;
+    inputValue: string;
+    modelStep: string;
+    outputLabel: string;
+    outputValue: string;
+  };
+}
+
 export interface SynergyScenario {
   id: string;
   label: string;
   contextTitle: string;
+  raRole: string;
+  aiRole: string;
   sensorInput: string;
   aiProcessing: string;
   hudOutput: string;
@@ -98,8 +116,8 @@ export const HERO_METRICS = [
   },
   {
     value: '2 TNI',
-    label: 'Technologies liées (RA + IA)',
-    context: 'L’optique affiche, l’IA comprend la scène',
+    label: 'RA/RV/RM + IA & Machine Learning',
+    context: 'Deux technologies combinées dans un seul objet',
   },
 ];
 
@@ -247,11 +265,106 @@ export const ECOSYSTEM_DEVICES: EcosystemDevice[] = [
   },
 ];
 
+export const AI_VS_ML_COMPARISON = [
+  {
+    criterion: 'Définition simple',
+    ai: 'Domaine global qui cherche à faire exécuter par une machine des tâches demandant normalement une intelligence humaine (comprendre, décider, traduire).',
+    ml: 'Sous-branche de l’IA où la machine apprend toute seule à partir de milliers ou millions d’exemples, sans qu’on lui écrive toutes les règles à la main.',
+  },
+  {
+    criterion: 'Comment ça fonctionne ?',
+    ai: 'Peut reposer sur des règles logiques fixes (« si X alors Y »), de l’optimisation ou sur du Machine Learning.',
+    ml: 'Repère des motifs statistiques dans les données (images, sons, historiques) pour prédire ou classer un nouvel élément inconnu.',
+  },
+  {
+    criterion: 'Image pour retenir',
+    ai: 'L’objectif final : un ordinateur capable de raisonner, voir ou dialoguer.',
+    ml: 'La méthode d’entraînement : apprendre par l’expérience, comme un élève qui s’exerce sur des milliers d’annales.',
+  },
+];
+
+export const AI_ML_EXAMPLES: AiMlExample[] = [
+  {
+    id: 'voice-assistants',
+    title: 'Assistants vocaux',
+    brands: 'Siri · Google Assistant · Alexa',
+    userExperience:
+      'Vous posez une question à voix haute (« Quel temps fait-il demain à Lyon ? ») et la machine répond en langage naturel.',
+    mlMechanism:
+      'Deux briques de Machine Learning travaillent à la chaîne : un modèle acoustique convertit l’onde sonore en mots, puis un modèle de langage comprend l’intention derrière votre phrase.',
+    trainingData:
+      'Millions d’heures d’enregistrements vocaux avec accents variés et milliards de phrases annotées.',
+    interactiveSample: {
+      inputLabel: 'Signal audio capté',
+      inputValue: '« Mets un rappel à 18 h pour acheter du pain »',
+      modelStep: 'Transcription vocale + extraction intention [Rappel / 18:00]',
+      outputLabel: 'Action exécutée',
+      outputValue: 'Alarme programmée à 18 h 00 · Confirmation vocale',
+    },
+  },
+  {
+    id: 'live-translation',
+    title: 'Traduction en direct',
+    brands: 'DeepL · Google Traduction',
+    userExperience:
+      'Un texte ou une phrase parlée en japonais, espagnol ou allemand est instantanément traduit tout en respectant le sens de la phrase.',
+    mlMechanism:
+      'Les réseaux neuronaux (architecture Transformer) ne traduisent plus mot à mot : ils analysent le contexte entier de la phrase pour choisir la tournure naturelle équivalente.',
+    trainingData:
+      'Corpus bilingues massifs (livres, documents officiels, sous-titres alignés dans des dizaines de langues).',
+    interactiveSample: {
+      inputLabel: 'Phrase source détectée',
+      inputValue: '« Could you tell me where the nearest metro station is? »',
+      modelStep: 'Analyse contextuelle Transformer (EN → FR)',
+      outputLabel: 'Traduction affichée',
+      outputValue: '« Pourriez-vous m’indiquer la station de métro la plus proche ? »',
+    },
+  },
+  {
+    id: 'image-recognition',
+    title: 'Reconnaissance d’images',
+    brands: 'Google Lens · Face ID · Imagerie médicale',
+    userExperience:
+      'Une application identifie une plante, lit le texte d’un menu sur une photo ou repère une anomalie sur une radiographie.',
+    mlMechanism:
+      'Des réseaux neuronaux spécialisés décomposent l’image en millions de pixels, détectent d’abord des contours et textures, puis assemblent ces indices pour reconnaître l’objet.',
+    trainingData:
+      'Millions d’images étiquetées (« chêne », « panneau stop », « tumeur bénigne vs maligne »).',
+    interactiveSample: {
+      inputLabel: 'Image brute (pixels)',
+      inputValue: 'Photo d’une façade en pierre + horloge monumentale',
+      modelStep: 'Extraction des formes géométriques + comparaison visuelle',
+      outputLabel: 'Identification',
+      outputValue: 'Beffroi du XVIIe siècle · Indice de confiance 94 %',
+    },
+  },
+  {
+    id: 'recommendations',
+    title: 'Recommandations Netflix & Spotify',
+    brands: 'Netflix · Spotify · YouTube',
+    userExperience:
+      'À peine un film terminé ou une chanson écoutée, la plateforme propose exactement le titre suivant adapté à vos goûts.',
+    mlMechanism:
+      'Le Machine Learning combine filtrage collaboratif (comparer vos goûts avec ceux de millions d’autres utilisateurs proches) et analyse du contenu (tempo, genre, rythme, acteurs).',
+    trainingData:
+      'Historique de clics, durée d’écoute avant de passer un titre, pauses et favoris.',
+    interactiveSample: {
+      inputLabel: 'Signaux d’écoute récents',
+      inputValue: '3 morceaux de jazz moderne écoutés jusqu’à la fin',
+      modelStep: 'Calcul de proximité avec 50 000 profils similaires',
+      outputLabel: 'Suggestion générée',
+      outputValue: 'Playlist « Jazz contemporain & nu-soul » classée en 1re position',
+    },
+  },
+];
+
 export const SYNERGY_SCENARIOS: SynergyScenario[] = [
   {
     id: 'translation',
     label: 'Traduction en direct',
     contextTitle: 'Conversation bilingue sans baisser les yeux',
+    raRole: 'Affiche des sous-titres discrets et translucides dans le verre, juste sous le visage de la personne.',
+    aiRole: 'Reconnaît la langue parlée à la volée et traduit le sens exact de la phrase en moins d’une seconde.',
     sensorInput: 'Micros directionnels + caméra frontale orientée vers l’interlocuteur',
     aiProcessing: 'Reconnaissance vocale temps réel + traduction sémantique contextuelle',
     hudOutput: 'Sous-titres translucides ancrés juste sous le visage de la personne',
@@ -269,7 +382,9 @@ export const SYNERGY_SCENARIOS: SynergyScenario[] = [
   {
     id: 'objects',
     label: 'Reconnaissance d’objets',
-    contextTitle: 'Identifier un monument, une plante ou un panneau étranger',
+    contextTitle: 'Identifier ce que tu regardes (monument, plante, panneau)',
+    raRole: 'Pose une étiquette flottante claire juste à côté de l’objet réel dans votre champ de vision.',
+    aiRole: 'Analyse l’image captée par la mini-caméra grâce à la vision par ordinateur et résume les infos utiles.',
     sensorInput: 'Flux vidéo optique orienté dans l’axe du regard',
     aiProcessing: 'Vision par ordinateur multimodale + géolocalisation',
     hudOutput: 'Étiquette contextuelle discrète à côté de l’élément ciblé',
@@ -286,11 +401,13 @@ export const SYNERGY_SCENARIOS: SynergyScenario[] = [
   },
   {
     id: 'assistant',
-    label: 'Assistant mains libres',
-    contextTitle: 'Cuisiner, réparer ou faire du vélo tout en étant guidé',
-    sensorInput: 'Caméra subjective voyant exactement ce que vos mains manipulent',
-    aiProcessing: 'Analyse d’état pas-à-pas + synthèse vocale discrète',
-    hudOutput: 'Flèche sur la route ou consigne brève en périphérie du regard',
+    label: 'Assistant qui répond à ce que tu regardes',
+    contextTitle: 'Poser une question sur la scène réelle devant soi, mains libres',
+    raRole: 'Projette la réponse ou la flèche d’orientation directement sur la route ou l’objet manipulé.',
+    aiRole: 'Comprend simultanément votre question vocale et ce que filme la caméra à l’instant T.',
+    sensorInput: 'Caméra subjective + question vocale naturelle (« C’est quel bâtiment ? » / « Par où tourner ? »)',
+    aiProcessing: 'IA multimodale (image + voix) qui identifie le contexte exact',
+    hudOutput: 'Flèche sur la route ou réponse courte en périphérie du regard',
     smartphoneSteps: [
       'Poser ses outils ou s’arrêter à vélo',
       'Sortir le téléphone pour vérifier la carte ou la notice',
@@ -299,13 +416,15 @@ export const SYNERGY_SCENARIOS: SynergyScenario[] = [
     smartphoneSeconds: '~19 s',
     glassesSeconds: '< 0,5 s',
     hudPrimary: 'Tourner à droite dans 120 m · Piste cyclable',
-    hudSecondary: 'Guidage mains libres actif',
-    hudTag: 'Guidage contextuel',
+    hudSecondary: 'Assistant visuel + audio actif',
+    hudTag: 'Assistant visuel',
   },
   {
     id: 'social',
     label: 'Nom & mémoire sociale',
     contextTitle: 'Retrouver le prénom et le contexte d’un contact professionnel',
+    raRole: 'Affiche un rappel visuel discret dans le coin supérieur du verre sans interrompre l’échange.',
+    aiRole: 'Croise le contexte (événement, agenda, notes personnelles) pour extraire le bon prénom.',
     sensorInput: 'Identification consentie lors d’un événement ou rappel de contexte',
     aiProcessing: 'Croisement avec vos notes personnelles ou votre agenda',
     hudOutput: 'Rappel discret dans le coin supérieur du verre',
@@ -441,8 +560,8 @@ export const VERIFIED_SOURCES: VerifiedSource[] = [
     detail: 'Projection de scanners CT/IRM sur le patient en bloc opératoire ; HMD et simulateurs à fusion de capteurs en aviation.',
   },
   {
-    claim: 'Démonstration de reconnaissance faciale sur lunettes (2024)',
-    source: 'Projet I-XRAY — AnhPhu Nguyen & Caine Ardayfio (Harvard, oct. 2024)',
-    detail: 'Preuve de concept reliant Ray-Ban Meta, PimEyes et un LLM pour sensibiliser aux risques sur l’anonymat public.',
+    claim: 'IA, Machine Learning & démonstration I-XRAY (2024)',
+    source: 'Architecture Transformer / Filtrage collaboratif & Projet I-XRAY (Harvard, oct. 2024)',
+    detail: 'Principes documentés de traduction neuronale, recommandations et preuve de concept reliant lunettes et recherche faciale.',
   },
 ];

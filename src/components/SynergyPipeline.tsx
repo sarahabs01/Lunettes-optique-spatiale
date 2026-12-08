@@ -13,20 +13,21 @@ export function SynergyPipeline() {
   return (
     <section
       id="synergie-ia"
-      className="py-14 md:py-20 border-t border-[#D6CEBE] bg-[#F7F4EE]"
+      className="py-14 md:py-20 border-t border-[#D6CEBE] bg-[#FBF9F5]"
     >
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="pb-6 border-b border-[#D6CEBE] mb-8">
-          <p className="text-xs uppercase tracking-widest text-[#57534E] font-medium mb-2">
-            Rubrique III · Le vrai game changer · Ces technologies ne sont pas isolées
+          <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-2">
+            Convergence TNI 1 + TNI 2 · Ces technologies ne sont pas isolées
           </p>
           <h2 className="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-[#1C1917] text-balance">
-            La RA affiche, l’IA comprend ce que tu regardes
+            Quand la RA rencontre l’IA dans les lunettes connectées
           </h2>
-          <p className="text-base text-[#44403C] leading-relaxed mt-3 max-w-2xl">
-            Des lunettes sans intelligence artificielle ne seraient qu’un écran de plus.
-            Reliées à une IA multimodale, elles deviennent un assistant qui répond avant
-            même que vous ne sortiez votre téléphone de la poche.
+          <p className="text-base text-[#44403C] leading-relaxed mt-3 max-w-3xl">
+            La réalité augmentée seule affiche des pixels devant vos yeux. L’IA et le
+            Machine Learning seuls analysent des données sur un serveur. Ensemble, la RA
+            affiche et l’IA comprend ce que vous regardez — traduction en direct,
+            reconnaissance d’objets et assistant mains libres.
           </p>
         </div>
 
@@ -34,7 +35,7 @@ export function SynergyPipeline() {
         <div
           className="flex flex-wrap items-center gap-2 mb-8"
           role="tablist"
-          aria-label="Scénarios de synergie RA et IA"
+          aria-label="Scénarios quand la RA rencontre l'IA"
         >
           {SYNERGY_SCENARIOS.map((item) => {
             const active = item.id === activeId;
@@ -48,7 +49,7 @@ export function SynergyPipeline() {
                 className={`px-4 py-2 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#1C1917] text-[#FBF9F5] border-[#1C1917]'
-                    : 'bg-[#FBF9F5] text-[#292524] border-[#D6CEBE] hover:bg-[#EBE6DF]'
+                    : 'bg-[#F7F4EE] text-[#292524] border-[#D6CEBE] hover:bg-[#EBE6DF]'
                 }`}
               >
                 {item.label}
@@ -59,7 +60,7 @@ export function SynergyPipeline() {
 
         {/* Interactive Pipeline + Live HUD Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-6 bg-[#FBF9F5] border border-[#D6CEBE] p-6 md:p-7 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-6 bg-[#F7F4EE] border border-[#D6CEBE] p-6 md:p-7 flex flex-col justify-between gap-6">
             <div>
               <div className="pb-4 border-b border-[#D6CEBE]">
                 <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
@@ -67,7 +68,27 @@ export function SynergyPipeline() {
                 </h3>
               </div>
 
-              <ol className="mt-5 space-y-5">
+              {/* Explicit Dual-TNI Breakdown */}
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="bg-[#FBF9F5] border border-[#D6CEBE] p-3.5">
+                  <p className="text-[11px] uppercase tracking-wider font-semibold text-[#1C1917]">
+                    Apport TNI 1 · RA
+                  </p>
+                  <p className="text-xs text-[#44403C] leading-relaxed mt-1">
+                    {scenario.raRole}
+                  </p>
+                </div>
+                <div className="bg-[#FBF9F5] border border-[#1E3A8A]/35 p-3.5">
+                  <p className="text-[11px] uppercase tracking-wider font-semibold text-[#1E3A8A]">
+                    Apport TNI 2 · IA & ML
+                  </p>
+                  <p className="text-xs text-[#44403C] leading-relaxed mt-1">
+                    {scenario.aiRole}
+                  </p>
+                </div>
+              </div>
+
+              <ol className="mt-5 space-y-4 pt-4 border-t border-[#D6CEBE]">
                 <li className="flex items-start gap-3.5">
                   <div className="w-8 h-8 bg-[#EBE6DF] border border-[#D6CEBE] flex items-center justify-center shrink-0 text-[#1C1917]">
                     <ScanEye className="w-4 h-4" aria-hidden="true" />
@@ -88,7 +109,7 @@ export function SynergyPipeline() {
                   </div>
                   <div>
                     <p className="text-xs uppercase tracking-wider font-semibold text-[#1C1917]">
-                      2. Compréhension sémantique (IA)
+                      2. Compréhension sémantique (IA & ML)
                     </p>
                     <p className="text-sm text-[#44403C] mt-0.5 leading-relaxed">
                       {scenario.aiProcessing}
@@ -102,7 +123,7 @@ export function SynergyPipeline() {
                   </div>
                   <div>
                     <p className="text-xs uppercase tracking-wider font-semibold text-[#1C1917]">
-                      3. Restitution discrète dans le verre
+                      3. Restitution dans le verre (RA)
                     </p>
                     <p className="text-sm text-[#44403C] mt-0.5 leading-relaxed">
                       {scenario.hudOutput}
@@ -144,7 +165,7 @@ export function SynergyPipeline() {
               </div>
 
               {comparisonMode === 'glasses' ? (
-                <div className="flex items-center justify-between gap-4 bg-[#1E3A8A]/6 border border-[#1E3A8A]/25 p-4">
+                <div className="flex items-center justify-between gap-4 bg-[#FBF9F5] border border-[#1E3A8A]/30 p-4">
                   <div className="flex items-center gap-3">
                     <Glasses className="w-5 h-5 text-[#1E3A8A] shrink-0" aria-hidden="true" />
                     <div className="text-xs text-[#292524] leading-snug">
@@ -165,7 +186,7 @@ export function SynergyPipeline() {
                   </div>
                 </div>
               ) : (
-                <div className="bg-[#F7F4EE] border border-[#D6CEBE] p-4">
+                <div className="bg-[#FBF9F5] border border-[#D6CEBE] p-4">
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C1917]">
                       <Smartphone className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
@@ -211,7 +232,7 @@ export function SynergyPipeline() {
 
                 <div className="max-w-md mx-auto w-full bg-[#1C1917]/88 backdrop-blur-md border border-[#93C5FD]/50 p-4 text-white shadow-lg">
                   <p className="text-xs text-[#BFDBFE] font-medium uppercase tracking-wider">
-                    Affichage optique contextuel
+                    Affichage optique contextuel (RA + IA)
                   </p>
                   <p className="text-sm md:text-base font-medium mt-1 leading-snug">
                     {scenario.hudPrimary}
@@ -223,7 +244,7 @@ export function SynergyPipeline() {
               </div>
             </div>
             <p className="font-serif italic text-xs text-[#57534E] mt-2">
-              Fig. 5 — Exemple de restitution en champ de vision : « {scenario.label} ».
+              Fig. 7 — Quand la RA rencontre l’IA : « {scenario.label} ».
             </p>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { HERO_METRICS, IMAGES } from '../data/presentationData';
 import { ResilientImage } from './ResilientImage';
 import { RealitySimulator } from './RealitySimulator';
 import { EcosystemShowcase } from './EcosystemShowcase';
+import { AiMlDossier } from './AiMlDossier';
 import { SynergyPipeline } from './SynergyPipeline';
 import { DarkSideExplorer } from './DarkSideExplorer';
 import { Horizon2036 } from './Horizon2036';
@@ -15,12 +16,13 @@ interface PresentationDeckProps {
 }
 
 const SLIDE_TITLES = [
-  'À la une',
-  'I. RA, RV, RM',
-  'II. Banc d’essai',
-  'III. Synergie RA + IA',
-  'IV. Le côté sombre',
-  'V. Horizon 2036 & QR',
+  'À la une · 2 TNI',
+  'TNI 1 · RA / RV / RM',
+  'TNI 1 · Banc d’essai',
+  'TNI 2 · IA & ML',
+  'Quand la RA rencontre l’IA',
+  'Le côté sombre',
+  'Horizon 2036 & QR',
 ];
 
 export function PresentationDeck({ onClose, siteUrl }: PresentationDeckProps) {
@@ -101,17 +103,17 @@ export function PresentationDeck({ onClose, siteUrl }: PresentationDeckProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
                 <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-3">
-                  Édition spéciale · Sciences & Société
+                  Dossier 2 TNI · RA/RV/RM & IA/Machine Learning
                 </p>
                 <h1 className="font-serif text-4xl lg:text-5xl font-semibold tracking-tight text-[#1C1917] text-balance leading-[1.08]">
-                  RA / RV / RM : les lunettes connectées vont-elles remplacer le smartphone ?
+                  RA / RV / RM et IA : les lunettes connectées vont-elles remplacer le
+                  smartphone ?
                 </h1>
                 <p className="text-base md:text-lg text-[#44403C] leading-relaxed mt-5">
                   On passe des heures par jour la tête baissée sur notre téléphone. Et si
-                  demain l’écran était directement devant nos yeux ? Des lunettes qui
-                  traduisent quelqu’un en direct, affichent un itinéraire sur la route ou
-                  te rappellent le nom de la personne en face de toi. C’est déjà en train
-                  d’arriver.
+                  demain l’écran était directement devant nos yeux ? Ce numéro explore
+                  deux technologies qui ne sont pas isolées : l’optique spatiale (RA, RV,
+                  RM) et l’Intelligence Artificielle (Machine Learning).
                 </p>
               </div>
               <div className="lg:col-span-6">
@@ -143,9 +145,10 @@ export function PresentationDeck({ onClose, siteUrl }: PresentationDeckProps) {
         )}
         {slideIndex === 1 && <RealitySimulator />}
         {slideIndex === 2 && <EcosystemShowcase />}
-        {slideIndex === 3 && <SynergyPipeline />}
-        {slideIndex === 4 && <DarkSideExplorer />}
-        {slideIndex === 5 && (
+        {slideIndex === 3 && <AiMlDossier />}
+        {slideIndex === 4 && <SynergyPipeline />}
+        {slideIndex === 5 && <DarkSideExplorer />}
+        {slideIndex === 6 && (
           <div>
             <Horizon2036 />
             <div className="max-w-[1200px] mx-auto px-6 pb-12 flex flex-col sm:flex-row items-center justify-center gap-6">
