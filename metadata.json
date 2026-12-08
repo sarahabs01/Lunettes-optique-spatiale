@@ -1,0 +1,6 @@
+{
+  "name": "Optique Spatiale — RA, RV, RM & Lunettes Connectées",
+  "description": "Exploration interactive et support de présentation : Réalité Augmentée, Virtuelle et Mixte, synergie avec l'IA, enjeux éthiques et avenir du smartphone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
