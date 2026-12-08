@@ -111,6 +111,9 @@ export default function App() {
             <div className="border-b-2 border-[#1C1917] pb-6 mb-8">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E] pb-3 border-b border-[#D6CEBE]">
                 <span className="capitalize">{formattedDate}</span>
+                <span className="font-semibold text-[#1C1917]">
+                  Sarah, Samy et Rayan
+                </span>
                 <span>
                   Édition Double TNI · RA/RV/RM + IA & Machine Learning · N° 42
                 </span>
@@ -330,7 +333,7 @@ export default function App() {
           <p className="font-serif text-[#1C1917]">
             Le Courrier Numérique · Édition 2 TNI : RA/RV/RM & IA/Machine Learning
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-end gap-6">
             <a href="#une" className="hover:text-[#1C1917] transition-colors">
               Revenir à la une
             </a>
@@ -344,6 +347,9 @@ export default function App() {
             >
               Mode diaporama
             </button>
+            <span className="font-serif font-semibold text-[#1C1917] pl-4 border-l border-[#D6CEBE]">
+              Sarah, Samy et Rayan
+            </span>
           </div>
         </div>
       </footer>

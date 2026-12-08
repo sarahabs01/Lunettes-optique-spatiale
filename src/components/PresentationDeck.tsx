@@ -100,11 +100,16 @@ export function PresentationDeck({ onClose, siteUrl }: PresentationDeckProps) {
       <div className="flex-1 overflow-y-auto">
         {slideIndex === 0 && (
           <div className="max-w-[1200px] mx-auto px-6 py-12 md:py-16">
+            <div className="flex items-center justify-between text-xs text-[#57534E] pb-4 mb-6 border-b border-[#D6CEBE]">
+              <span className="uppercase tracking-widest text-[#9A3412] font-semibold">
+                Dossier 2 TNI · RA/RV/RM & IA/Machine Learning
+              </span>
+              <span className="font-serif font-semibold text-[#1C1917]">
+                Sarah, Samy et Rayan
+              </span>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <p className="text-xs uppercase tracking-widest text-[#9A3412] font-semibold mb-3">
-                  Dossier 2 TNI · RA/RV/RM & IA/Machine Learning
-                </p>
                 <h1 className="font-serif text-4xl lg:text-5xl font-semibold tracking-tight text-[#1C1917] text-balance leading-[1.08]">
                   RA / RV / RM et IA : les lunettes connectées vont-elles remplacer le
                   smartphone ?
@@ -151,7 +156,7 @@ export function PresentationDeck({ onClose, siteUrl }: PresentationDeckProps) {
         {slideIndex === 6 && (
           <div>
             <Horizon2036 />
-            <div className="max-w-[1200px] mx-auto px-6 pb-12 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="max-w-[1200px] mx-auto px-6 pb-8 flex flex-col sm:flex-row items-center justify-center gap-6">
               <div className="p-3 bg-white border border-[#D6CEBE]">
                 <ScannableQrImage value={siteUrl} size={140} />
               </div>
@@ -163,6 +168,11 @@ export function PresentationDeck({ onClose, siteUrl }: PresentationDeckProps) {
                   {siteUrl}
                 </p>
               </div>
+            </div>
+            <div className="max-w-[1200px] mx-auto px-6 pb-8 text-right">
+              <span className="font-serif text-sm font-semibold text-[#1C1917]">
+                Sarah, Samy et Rayan
+              </span>
             </div>
           </div>
         )}
